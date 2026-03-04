@@ -1,37 +1,62 @@
-# Clone Tabnews Server
+# clone-tabnews-server
 
-![Quarkus](https://img.shields.io/badge/Quarkus-4695EB?style=plastic&logo=quarkus&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=plastic&logo=openjdk&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=plastic&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=plastic&logo=kubernetes&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=plastic&logo=linux&logoColor=black)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=plastic&logo=swagger&logoColor=black)
+This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
-Clone do TabNews desenvolvido em Java + Quarkus como projeto de estudo. A proposta é dominar essas tecnologias recriando uma plataforma de agregação de conteúdo que já está em produção, passando por todas as etapas do desenvolvimento até o deploy final.
+If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
 
-## Sobre
+## Running the application in dev mode
 
-Este projeto tem como objetivo centralizar várias fontes de notícias em um único portal para facilitar o acesso a notícias atualizadas. As notícias estão organizadas em diversas categorias para facilitar a busca e a leitura.
+You can run your application in dev mode that enables live coding using:
 
-## Funcionalidades
+```shell script
+./gradlew quarkusDev
+```
 
-- Agregar notícias de várias fontes
-- Filtrar notícias por categoria
-- Interface de usuário amigável
+> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
 
-## Como contribuir
+## Packaging and running the application
 
-Estamos abertos a contribuições. Se você tem interesse em melhorar o TabNews, por favor, sinta-se a vontade para fazer um fork e enviar seu pull request.
+The application can be packaged using:
 
-Esperamos que você ache este projeto útil!
+```shell script
+./gradlew build
+```
 
----
+It produces the `quarkus-run.jar` file in the `build/quarkus-app/` directory.
+Be aware that it’s not an _über-jar_ as the dependencies are copied into the `build/quarkus-app/lib/` directory.
 
-## <img align="center" src="https://raw.githubusercontent.com/devicons/devicon/6910f0503efdd315c8f9b858234310c06e04d9c0/icons/swagger/swagger-original.svg" alt="Swagger" width="40" height="30"> Swagger
+The application is now runnable using `java -jar build/quarkus-app/quarkus-run.jar`.
 
- - [Swagger Local](http://localhost:8080/api/swagger-ui/index.html#/)
+If you want to build an _über-jar_, execute the following command:
 
----
+```shell script
+./gradlew build -Dquarkus.package.jar.type=uber-jar
+```
 
-### Em construção...
+The application, packaged as an _über-jar_, is now runnable using `java -jar build/*-runner.jar`.
 
+## Creating a native executable
+
+You can create a native executable using:
+
+```shell script
+./gradlew build -Dquarkus.native.enabled=true
+```
+
+Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
+
+```shell script
+./gradlew build -Dquarkus.native.enabled=true -Dquarkus.native.container-build=true
+```
+
+You can then execute your native executable with: `./build/clone-tabnews-server-1.0-SNAPSHOT-runner`
+
+If you want to learn more about building native executables, please consult <https://quarkus.io/guides/gradle-tooling>.
+
+## Related Guides
+
+- REST ([guide](https://quarkus.io/guides/rest)): A Jakarta REST implementation utilizing build time processing and
+  Vert.x. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on
+  it.
+- SmallRye OpenAPI ([guide](https://quarkus.io/guides/openapi-swaggerui)): Document your REST APIs with OpenAPI - comes
+  with Swagger UI
